@@ -1,0 +1,51 @@
+table dimcustomer
+	lineageTag: 52558558-6375-4167-9d6e-c967afabdde3
+	sourceLineageTag: [dbo].[dimcustomer]
+
+	measure Measure = GROUPBY(dimsalary)
+		lineageTag: 857353d1-ef62-4e8f-b92a-f6eef5247567
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d359e01-9d5d-431e-8397-7cabe515da59
+		sourceLineageTag: EmployeeKey
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 82d89bb0-6bea-449f-a841-534e8808b97f
+		sourceLineageTag: EmployeeID
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 7f1968c0-d350-442b-ae94-1b0adcfccfe8
+		sourceLineageTag: EmployeeName
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: d396c23b-308a-4b7d-9d79-3b0b3b6f562a
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimcustomer = entity
+		mode: directLake
+		source
+			entityName: dimcustomer
+			schemaName: dbo
+			expressionSource: 'DirectLake - Warehouse'
+
