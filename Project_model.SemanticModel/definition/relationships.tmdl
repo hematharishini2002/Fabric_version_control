@@ -1,0 +1,8 @@
+relationship 296963d2-f7b1-8d58-6e11-3cd7ec2862a3
+	fromColumn: factemployee.EmployeeID
+	toColumn: dimcustomer.EmployeeID
+
+relationship 9d6320b5-4ca9-e983-8111-0faadec92421
+	fromColumn: factemployee.EmployeeID
+	toColumn: dimsalary.EmployeeID
+
